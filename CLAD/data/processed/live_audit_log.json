@@ -1,0 +1,843 @@
+[
+  {
+    "prediction_id": "pred_7dd5cecac4",
+    "transaction_id": "tx_smoke_2",
+    "user_id": "usr_0010",
+    "payee_id": "pay_scam_01",
+    "amount": 15000,
+    "payment_type": "BANK_TRANSFER",
+    "decision": "WARN",
+    "gate_mode": "rule_fallback",
+    "unified_risk_score": 0.8669,
+    "risk_band": "high",
+    "failed_modules": [
+      "ATO"
+    ],
+    "reasons": [
+      "[APP] consent chatbot social-engineering signals + active screen-sharing indicator + amount far above user normal median",
+      "[ATO UNAVAILABLE] ATO module simulated offline for fault-isolation testing",
+      "[SYNTHETIC_ID] amount far above user normal median + concentrated inbound payee senders"
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.9999,
+        "calibrated_probability": 1,
+        "risk_band": "high",
+        "flag": true,
+        "reason": "consent chatbot social-engineering signals + active screen-sharing indicator + amount far above user normal median",
+        "contributing_features": [
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0.85,
+            "impact": 5.994,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "screen_share_active",
+            "label": "Active screen-sharing indicator",
+            "value": 1,
+            "impact": 1.84,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 12.5,
+            "impact": 1.483,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "unknown_call_active_or_recent",
+            "label": "Recent unknown phone call metadata",
+            "value": 1,
+            "impact": 0.817,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.06,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "unavailable",
+        "score": null,
+        "calibrated_probability": null,
+        "risk_band": "unknown",
+        "flag": false,
+        "reason": "ATO module simulated offline for fault-isolation testing",
+        "contributing_features": [],
+        "latency_ms": 0,
+        "model_version": "unavailable",
+        "error_detail": "Simulated module failure"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.6026,
+        "calibrated_probability": 0.5312,
+        "risk_band": "medium",
+        "flag": true,
+        "reason": "amount far above user normal median + concentrated inbound payee senders",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 12.5,
+            "impact": 2.545,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_prior_senders_count",
+            "label": "Concentrated inbound payee senders",
+            "value": 0,
+            "impact": 0.352,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_cluster_concentration",
+            "label": "High cluster concentration on payee",
+            "value": 0,
+            "impact": -0.274,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "tx_count_24h",
+            "label": "Elevated 24-hour transaction volume",
+            "value": 2,
+            "impact": 0.135,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.02,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "PENDING",
+    "created_at": "2026-12-09T11:57:08.621Z",
+    "updated_at": "2026-12-09T11:57:08.621Z"
+  },
+  {
+    "prediction_id": "pred_e58974a743",
+    "transaction_id": "tx_050395",
+    "user_id": "usr_1107",
+    "payee_id": "pay_gen_0701",
+    "amount": 2632.23,
+    "payment_type": "MERCHANT",
+    "decision": "ALLOW",
+    "gate_mode": "logistic_stacker",
+    "unified_risk_score": 0.0244,
+    "risk_band": "low",
+    "failed_modules": [],
+    "reasons": [
+      "All active layers report normal transaction, session, and identity graph patterns."
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.1152,
+        "calibrated_probability": 0.0303,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "No social-engineering or coercion signals detected",
+        "contributing_features": [
+          {
+            "feature": "is_odd_hour",
+            "label": "Late-night or off-peak transaction hour",
+            "value": 1,
+            "impact": 0.239,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0,
+            "impact": -0.091,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 0.889,
+            "impact": -0.064,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "is_new_payee",
+            "label": "First-time / unverified payee",
+            "value": 0,
+            "impact": -0.041,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.03,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "ok",
+        "score": 0.1195,
+        "calibrated_probability": 0.0331,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Session device, location, and velocity match normal behaviour",
+        "contributing_features": [
+          {
+            "feature": "is_odd_hour",
+            "label": "Late-night or off-peak transaction hour",
+            "value": 1,
+            "impact": 0.252,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "typing_drift_score",
+            "label": "Behavioural typing/swipe drift",
+            "value": 0.18,
+            "impact": 0.153,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "login_to_tx_log",
+            "label": "Rapid login-to-payment timing",
+            "value": 5.637,
+            "impact": -0.12,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "location_jump_log",
+            "label": "Abrupt geographic location jump",
+            "value": 1.589,
+            "impact": -0.062,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.04,
+        "model_version": "ato-seq-cal-v2.0"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.0821,
+        "calibrated_probability": 0.0194,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Identity and payee graphs show isolated, consistent profile",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 0.889,
+            "impact": -0.109,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "payee_prior_senders_count",
+            "label": "Concentrated inbound payee senders",
+            "value": 11,
+            "impact": -0.105,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "identity_builder_score",
+            "label": "Elevated synthetic builder pattern",
+            "value": 0.064,
+            "impact": -0.093,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "tx_count_24h",
+            "label": "Elevated 24-hour transaction volume",
+            "value": 1,
+            "impact": 0.046,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.02,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "PENDING",
+    "created_at": "2026-12-09T11:57:01.162Z",
+    "updated_at": "2026-12-09T11:57:01.162Z"
+  },
+  {
+    "prediction_id": "pred_811fb036cc",
+    "transaction_id": "tx_050593",
+    "user_id": "usr_0527",
+    "payee_id": "pay_gen_0660",
+    "amount": 964.68,
+    "payment_type": "BILL_PAY",
+    "decision": "ALLOW",
+    "gate_mode": "logistic_stacker",
+    "unified_risk_score": 0.048,
+    "risk_band": "low",
+    "failed_modules": [],
+    "reasons": [
+      "All active layers report normal transaction, session, and identity graph patterns."
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.0996,
+        "calibrated_probability": 0.024,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "No social-engineering or coercion signals detected",
+        "contributing_features": [
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0,
+            "impact": -0.091,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "is_new_payee",
+            "label": "First-time / unverified payee",
+            "value": 0,
+            "impact": -0.041,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "unknown_call_active_or_recent",
+            "label": "Recent unknown phone call metadata",
+            "value": 0,
+            "impact": -0.033,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "unknown_sms_trigger",
+            "label": "Unknown SMS trigger metadata",
+            "value": 0,
+            "impact": -0.029,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.05,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "ok",
+        "score": 0.2455,
+        "calibrated_probability": 0.1092,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Session device, location, and velocity match normal behaviour",
+        "contributing_features": [
+          {
+            "feature": "location_jump_log",
+            "label": "Abrupt geographic location jump",
+            "value": 7.262,
+            "impact": 1.059,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "failed_logins_24h",
+            "label": "Recent failed login attempts",
+            "value": 0,
+            "impact": -0.06,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "typing_drift_score",
+            "label": "Behavioural typing/swipe drift",
+            "value": 0.153,
+            "impact": 0.052,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "login_to_tx_log",
+            "label": "Rapid login-to-payment timing",
+            "value": 4.679,
+            "impact": 0.049,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.02,
+        "model_version": "ato-seq-cal-v2.0"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.0864,
+        "calibrated_probability": 0.0209,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Identity and payee graphs show isolated, consistent profile",
+        "contributing_features": [
+          {
+            "feature": "payee_prior_senders_count",
+            "label": "Concentrated inbound payee senders",
+            "value": 11,
+            "impact": -0.105,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "identity_builder_score",
+            "label": "Elevated synthetic builder pattern",
+            "value": 0.119,
+            "impact": -0.049,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "tx_count_24h",
+            "label": "Elevated 24-hour transaction volume",
+            "value": 0,
+            "impact": -0.044,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "shared_device_accounts",
+            "label": "Multiple accounts sharing device identifier",
+            "value": 1,
+            "impact": -0.037,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.02,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "PENDING",
+    "created_at": "2026-12-09T11:57:01.162Z",
+    "updated_at": "2026-12-09T11:57:01.162Z"
+  },
+  {
+    "prediction_id": "pred_aa8bb0fe20",
+    "transaction_id": "tx_051179",
+    "user_id": "usr_1580",
+    "payee_id": "pay_mule_16_2",
+    "amount": 10341.76,
+    "payment_type": "BANK_TRANSFER",
+    "decision": "WARN",
+    "gate_mode": "logistic_stacker",
+    "unified_risk_score": 0.9994,
+    "risk_band": "high",
+    "failed_modules": [],
+    "reasons": [
+      "[SYNTHETIC_ID] 5-account shared identity cluster + payee funded by 1 same-cluster accounts"
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.2345,
+        "calibrated_probability": 0.0988,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "No social-engineering or coercion signals detected",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 8.16,
+            "impact": 0.905,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0,
+            "impact": -0.091,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "is_new_payee",
+            "label": "First-time / unverified payee",
+            "value": 1,
+            "impact": 0.081,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "unknown_call_active_or_recent",
+            "label": "Recent unknown phone call metadata",
+            "value": 0,
+            "impact": -0.033,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.04,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "ok",
+        "score": 0.2338,
+        "calibrated_probability": 0.1004,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Session device, location, and velocity match normal behaviour",
+        "contributing_features": [
+          {
+            "feature": "typing_drift_score",
+            "label": "Behavioural typing/swipe drift",
+            "value": 0.25,
+            "impact": 0.415,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 8.16,
+            "impact": 0.339,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "login_to_tx_log",
+            "label": "Rapid login-to-payment timing",
+            "value": 4.043,
+            "impact": 0.162,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "location_jump_log",
+            "label": "Abrupt geographic location jump",
+            "value": 2.595,
+            "impact": 0.137,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.03,
+        "model_version": "ato-seq-cal-v2.0"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.9877,
+        "calibrated_probability": 0.997,
+        "risk_band": "high",
+        "flag": true,
+        "reason": "5-account shared identity cluster + payee funded by 1 same-cluster accounts",
+        "contributing_features": [
+          {
+            "feature": "payee_cluster_concentration",
+            "label": "High cluster concentration on payee",
+            "value": 1,
+            "impact": 2.89,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 8.16,
+            "impact": 1.553,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "shared_device_accounts",
+            "label": "Multiple accounts sharing device identifier",
+            "value": 3,
+            "impact": 0.602,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "identity_builder_score",
+            "label": "Elevated synthetic builder pattern",
+            "value": 0.625,
+            "impact": 0.352,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.03,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "CONFIRMED",
+    "created_at": "2026-12-09T11:57:01.161Z",
+    "updated_at": "2026-12-09T11:57:01.161Z"
+  },
+  {
+    "prediction_id": "pred_d0f40af7bf",
+    "transaction_id": "tx_051109",
+    "user_id": "usr_1123",
+    "payee_id": "pay_ato_0124",
+    "amount": 16288.84,
+    "payment_type": "P2P",
+    "decision": "WARN",
+    "gate_mode": "logistic_stacker",
+    "unified_risk_score": 0.9983,
+    "risk_band": "high",
+    "failed_modules": [],
+    "reasons": [
+      "[ATO] behavioural typing/swipe drift + recent failed login attempts + abrupt geographic location jump"
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.1932,
+        "calibrated_probability": 0.071,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "No social-engineering or coercion signals detected",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 4.376,
+            "impact": 0.401,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "is_odd_hour",
+            "label": "Late-night or off-peak transaction hour",
+            "value": 1,
+            "impact": 0.239,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0,
+            "impact": -0.091,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "is_new_payee",
+            "label": "First-time / unverified payee",
+            "value": 1,
+            "impact": 0.081,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.04,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "ok",
+        "score": 0.9669,
+        "calibrated_probability": 0.9885,
+        "risk_band": "high",
+        "flag": true,
+        "reason": "behavioural typing/swipe drift + recent failed login attempts + abrupt geographic location jump",
+        "contributing_features": [
+          {
+            "feature": "typing_drift_score",
+            "label": "Behavioural typing/swipe drift",
+            "value": 0.642,
+            "impact": 1.882,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "failed_logins_24h",
+            "label": "Recent failed login attempts",
+            "value": 2,
+            "impact": 1.383,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "location_jump_log",
+            "label": "Abrupt geographic location jump",
+            "value": 6.656,
+            "impact": 0.94,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "is_new_device",
+            "label": "Unrecognized login device",
+            "value": 1,
+            "impact": 0.556,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.04,
+        "model_version": "ato-seq-cal-v2.0"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.1426,
+        "calibrated_probability": 0.0458,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Identity and payee graphs show isolated, consistent profile",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 4.376,
+            "impact": 0.688,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_prior_senders_count",
+            "label": "Concentrated inbound payee senders",
+            "value": 1,
+            "impact": 0.31,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_cluster_concentration",
+            "label": "High cluster concentration on payee",
+            "value": 0,
+            "impact": -0.274,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "identity_builder_score",
+            "label": "Elevated synthetic builder pattern",
+            "value": 0.029,
+            "impact": -0.121,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.02,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "CANCELLED",
+    "created_at": "2026-12-09T11:57:01.160Z",
+    "updated_at": "2026-12-09T11:57:01.160Z"
+  },
+  {
+    "prediction_id": "pred_a8a4d72e3e",
+    "transaction_id": "tx_050553",
+    "user_id": "usr_0751",
+    "payee_id": "pay_scam_0174",
+    "amount": 12228.64,
+    "payment_type": "BANK_TRANSFER",
+    "decision": "WARN",
+    "gate_mode": "logistic_stacker",
+    "unified_risk_score": 0.9989,
+    "risk_band": "high",
+    "failed_modules": [],
+    "reasons": [
+      "[APP] consent chatbot social-engineering signals + active screen-sharing indicator + recent unknown phone call metadata"
+    ],
+    "modules": {
+      "APP": {
+        "module": "APP",
+        "status": "ok",
+        "score": 0.9989,
+        "calibrated_probability": 0.9999,
+        "risk_band": "high",
+        "flag": true,
+        "reason": "consent chatbot social-engineering signals + active screen-sharing indicator + recent unknown phone call metadata",
+        "contributing_features": [
+          {
+            "feature": "chatbot_suspicion_score",
+            "label": "Consent chatbot social-engineering signals",
+            "value": 0.78,
+            "impact": 5.493,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "screen_share_active",
+            "label": "Active screen-sharing indicator",
+            "value": 1,
+            "impact": 1.84,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "unknown_call_active_or_recent",
+            "label": "Recent unknown phone call metadata",
+            "value": 1,
+            "impact": 0.817,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 6.136,
+            "impact": 0.635,
+            "direction": "risk_increasing"
+          }
+        ],
+        "latency_ms": 0.37,
+        "model_version": "app-cal-v2.0"
+      },
+      "ATO": {
+        "module": "ATO",
+        "status": "ok",
+        "score": 0.1206,
+        "calibrated_probability": 0.0336,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Session device, location, and velocity match normal behaviour",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 6.136,
+            "impact": 0.238,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "login_to_tx_log",
+            "label": "Rapid login-to-payment timing",
+            "value": 5.399,
+            "impact": -0.078,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "is_new_payee",
+            "label": "First-time / unverified payee",
+            "value": 1,
+            "impact": 0.061,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "failed_logins_24h",
+            "label": "Recent failed login attempts",
+            "value": 0,
+            "impact": -0.06,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.08,
+        "model_version": "ato-seq-cal-v2.0"
+      },
+      "SYNTHETIC_ID": {
+        "module": "SYNTHETIC_ID",
+        "status": "ok",
+        "score": 0.2517,
+        "calibrated_probability": 0.1162,
+        "risk_band": "low",
+        "flag": false,
+        "reason": "Identity and payee graphs show isolated, consistent profile",
+        "contributing_features": [
+          {
+            "feature": "amount_to_user_median",
+            "label": "Amount far above user normal median",
+            "value": 6.136,
+            "impact": 1.09,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_prior_senders_count",
+            "label": "Concentrated inbound payee senders",
+            "value": 0,
+            "impact": 0.352,
+            "direction": "risk_increasing"
+          },
+          {
+            "feature": "payee_cluster_concentration",
+            "label": "High cluster concentration on payee",
+            "value": 0,
+            "impact": -0.274,
+            "direction": "risk_reducing"
+          },
+          {
+            "feature": "payee_same_cluster_senders_count",
+            "label": "Payee funded by same identity cluster",
+            "value": 0,
+            "impact": -0.055,
+            "direction": "risk_reducing"
+          }
+        ],
+        "latency_ms": 0.03,
+        "model_version": "synth-graph-cal-v2.0"
+      }
+    },
+    "user_override": "CANCELLED",
+    "created_at": "2026-12-09T11:57:01.159Z",
+    "updated_at": "2026-12-09T11:57:01.160Z",
+    "override_notes": "User cancelled after consent verification prompt"
+  }
+]

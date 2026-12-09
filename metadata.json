@@ -1,0 +1,6 @@
+{
+  "name": "CLAD — Cross-Layer Anomaly Detection",
+  "description": "Multi-layer digital payment fraud detection combining APP, Account Takeover, and Synthetic Identity modules with a Unified Decision Gate, consent-based chatbot, and audit dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
